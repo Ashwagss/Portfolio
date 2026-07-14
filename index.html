@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ashwaggs</title>
+    <meta name="description" content="Portfolio of Ash (ashwaggs) – 16-year-old developer specializing in Unix, low-level programming, custom Linux distributions, and automation.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg: #050508;
+            --card-bg: #0a0a0f;
+            --border: #161622;
+            --border-hover: #2c2c3d;
+            
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #52525b;
+            
+            --purple: #a855f7;
+            --blue: #3b82f6;
+            --green: #22c55e;
+            
+            --purple-glow: rgba(168, 85, 247, 0.12);
+            --blue-glow: rgba(59, 130, 246, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient background lights */
+        .ambient-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.03) 0%, transparent 70%);
+            top: -300px;
+            left: -150px;
+            z-index: -1;
+            pointer-events: none;
+            animation: float-glow-1 25s ease-in-out infinite alternate;
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.03) 0%, transparent 70%);
+            top: 35%;
+            right: -200px;
+            z-index: -1;
+            pointer-events: none;
+            animation: float-glow-2 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes float-glow-1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.1); }
+        }
+        @keyframes float-glow-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, -60px) scale(0.95); }
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Navigation */
+        header {
+            padding: 32px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Layout split */
+        .hero {
+            padding: 80px 0 60px 0;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-left h1 span.accent-text {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-left p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        /* Developer Terminal Card */
+        .terminal-card {
+            background: radial-gradient(circle 250px at var(--mx, -1000px) var(--my, -1000px), rgba(255, 255, 255, var(--spotlight-opacity, 0)), transparent), #06060a;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            font-size: 0.85rem;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, box-shadow 0.3s;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        .terminal-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-header {
+            background-color: #0b0b10;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .terminal-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background-color: #ef4444; }
+        .terminal-dot.yellow { background-color: #f59e0b; }
+        .terminal-dot.green { background-color: #10b981; }
+
+        .terminal-title {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            color: #d1d5db;
+        }
+
+        .terminal-line {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .terminal-prompt {
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .terminal-command {
+            color: var(--text-primary);
+        }
+
+        .terminal-output-label {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        /* Minimal Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--text-primary);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-discord {
+            background-color: #5865F2;
+            color: #ffffff;
+        }
+
+        .btn-discord:hover {
+            background-color: #4752c4;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(88, 101, 242, 0.15);
+        }
+
+        /* About / Details Section */
+        .about-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: flex-start;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+        }
+
+        /* Tech Stack Card Grid */
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .tech-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .tech-item:hover {
+            border-color: var(--border-hover);
+            transform: translateX(2px);
+        }
+
+        .tech-item span.bullet {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .tech-unix .bullet { background-color: #eab308; }
+        .tech-rust .bullet { background-color: #ea580c; }
+        .tech-assembly .bullet { background-color: #dc2626; }
+        .tech-c .bullet { background-color: #0ea5e9; }
+        .tech-java .bullet { background-color: #f97316; }
+        .tech-python .bullet { background-color: #3b82f6; }
+        .tech-csharp .bullet { background-color: #a855f7; }
+        .tech-ruby .bullet { background-color: #e11d48; }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title span {
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            background: radial-gradient(circle 250px at var(--mx, -1000px) var(--my, -1000px), rgba(255, 255, 255, var(--spotlight-opacity, 0)), transparent), var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card.squiwaggs:hover {
+            box-shadow: 0 12px 30px var(--purple-glow), 0 0 1px var(--purple);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .project-card.ashos:hover {
+            box-shadow: 0 12px 30px var(--blue-glow), 0 0 1px var(--blue);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-card.squiwaggs .project-icon i { color: var(--purple); }
+        .project-card.ashos .project-icon i { color: var(--blue); }
+
+        .project-arrow {
+            color: var(--text-muted);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .project-card:hover .project-arrow {
+            transform: translate(2px, -2px);
+            color: var(--text-primary);
+        }
+
+        .project-body h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .project-body p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        /* Detailed AshOs Spec Section */
+        .specs-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .specs-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .specs-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .specs-title span {
+            color: var(--blue);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .spec-card h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spec-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Discord CTA Card */
+        .discord-cta-card {
+            background: linear-gradient(135deg, rgba(13, 13, 20, 0.6) 0%, rgba(7, 7, 10, 0.8) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discord-cta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--purple), var(--blue), transparent);
+        }
+
+        .discord-cta-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 12px;
+        }
+
+        .discord-cta-card p {
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 28px auto;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-logo::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding-top: 40px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .specs-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-left h1 {
+                font-size: 2.8rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .discord-cta-card {
+                padding: 32px 24px;
+            }
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+            footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        /* Scroll Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered Children reveal */
+        .reveal-child {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active .reveal-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Background Animation -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Subtle Background Ambient Glows -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <a href="#" class="logo">ashwaggs</a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#specs">AshOs Specs</a>
+                <a href="https://discord.gg/Cta5HxSRAj" target="_blank" rel="noopener noreferrer">Discord</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero reveal stagger-children">
+            <div class="hero-left reveal-child">
+                <h1>Hi, I'm <span class="accent-text">Ash</span>.</h1>
+                <p>A 16-year-old systems developer focused on low-level environments, custom operating systems, and interactive automation tools.</p>
+                <div class="hero-buttons">
+                    <a href="https://discord.gg/Cta5HxSRAj" class="btn btn-discord" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="message-square"></i> Join Discord
+                    </a>
+                    <a href="#projects" class="btn btn-primary">
+                        View Projects <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Terminal Widget (Developer Style) -->
+            <div class="terminal-card reveal-child">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="terminal-dot red"></div>
+                        <div class="terminal-dot yellow"></div>
+                        <div class="terminal-dot green"></div>
+                    </div>
+                    <div class="terminal-title">ash@node:~</div>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">ash@distro:~$</span> <span class="terminal-command">neofetch</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output-label">OS:</span> AshOs (Arch-based Linux)
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output-label">Kernel:</span> Custom Zen-tuned
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output-label">Age:</span> 16
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output-label">Shell:</span> zsh
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output-label">Main Stack:</span> Rust / C / Assembly / Unix
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">ash@distro:~$</span> <span class="terminal-command">status --active</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output-label">Status:</span> Coding at Squiwaggs Studios...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Tech Stack Section -->
+        <section class="about-section reveal" id="about">
+            <h2 class="section-title"><span>//</span> Profile & Language Matrix</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Programming is more than outputting syntax – it is about understanding how components interface down to the silicon. At <strong>16 years old</strong>, I focus on system-level scripting, customizing operating system kernels, and automating workflows.</p>
+                    <p>Whether optimizing thread contexts for custom gaming distributions like <strong>AshOs</strong>, or scaling Minecraft plugins and Discord bots for <strong>Squiwaggs Studios</strong>, I build solutions built for efficiency, security, and low latency.</p>
+                </div>
+                
+                <!-- Skill Stack List -->
+                <div class="tech-list stagger-children">
+                    <div class="tech-item tech-unix reveal-child">
+                        <span class="bullet"></span> Unix / Shell
+                    </div>
+                    <div class="tech-item tech-rust reveal-child">
+                        <span class="bullet"></span> Rust
+                    </div>
+                    <div class="tech-item tech-assembly reveal-child">
+                        <span class="bullet"></span> Assembly
+                    </div>
+                    <div class="tech-item tech-c reveal-child">
+                        <span class="bullet"></span> C
+                    </div>
+                    <div class="tech-item tech-java reveal-child">
+                        <span class="bullet"></span> Java
+                    </div>
+                    <div class="tech-item tech-python reveal-child">
+                        <span class="bullet"></span> Python
+                    </div>
+                    <div class="tech-item tech-csharp reveal-child">
+                        <span class="bullet"></span> C#
+                    </div>
+                    <div class="tech-item tech-ruby reveal-child">
+                        <span class="bullet"></span> Ruby
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-section reveal" id="projects">
+            <h2 class="section-title"><span>//</span> Deployed Projects</h2>
+            <div class="projects-grid stagger-children">
+                
+                <!-- Squiwaggs Studios -->
+                <a href="https://discord.gg/Cta5HxSRAj" class="project-card squiwaggs reveal-child" target="_blank" rel="noopener noreferrer">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <i data-lucide="terminal"></i>
+                            </div>
+                            <div class="project-arrow">
+                                <i data-lucide="arrow-up-right"></i>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Squiwaggs Studios</h3>
+                            <p>Developing high-performance Minecraft plugins and multi-purpose Discord bots tailored for fast-paced community deployment.</p>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Spigot-API</span>
+                    </div>
+                </a>
+
+                <!-- AshOs -->
+                <a href="#specs" class="project-card ashos reveal-child">
+                    <div>
+                        <div class="project-header">
+                            <div class="project-icon">
+                                <i data-lucide="cpu"></i>
+                            </div>
+                            <div class="project-arrow">
+                                <i data-lucide="arrow-down"></i>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>AshOs</h3>
+                            <p>An Arch-based Linux distribution fully optimized for gaming, featuring custom desktop panels, kernel optimizations, and a custom package manager.</p>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Arch Linux</span>
+                        <span class="tag">Custom Kernel</span>
+                        <span class="tag">Package Manager</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Detailed AshOs Spec Matrix -->
+        <section class="specs-section reveal" id="specs">
+            <div class="specs-container">
+                <h3 class="specs-title"><span>$</span> ashOS System Specifications</h3>
+                <div class="specs-grid stagger-children">
+                    <div class="spec-card reveal-child">
+                        <h4><i data-lucide="gamepad-2"></i> Gaming Optimized</h4>
+                        <p>Pre-configured out-of-the-box with gaming essential tools. Steam, Discord, Proton compatibility layers, and fully updated proprietary drivers are pre-installed to maximize framerates and minimize latency.</p>
+                    </div>
+                    <div class="spec-card reveal-child">
+                        <h4><i data-lucide="box"></i> Custom Package Manager</h4>
+                        <p>Includes a lightweight custom package manager built specifically for AshOs. Fast install cycles, local dependency resolution, and deep integration with Arch-based packages.</p>
+                    </div>
+                    <div class="spec-card reveal-child">
+                        <h4><i data-lucide="monitor"></i> Custom Desktop Environment</h4>
+                        <p>A customized, resource-efficient desktop configuration. Highly customizable workspaces and minimal RAM consumption to reserve systems overhead for compiling and gaming.</p>
+                    </div>
+                    <div class="spec-card reveal-child">
+                        <h4><i data-lucide="settings"></i> Kernel-Level Tuning</h4>
+                        <p>Arch-based rolling core combined with low-latency Zen scheduler tweaks to prioritize active window processes, rendering loops, and input device latency reduction.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discord CTA Section -->
+        <section class="discord-cta-card reveal">
+            <h2>Let's connect</h2>
+            <p>Join the Squiwaggs Studios community on Discord to receive updates on plugins, bots, and AshOs, or to request custom integrations.</p>
+            <a href="https://discord.gg/Cta5HxSRAj" class="btn btn-discord" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="message-square"></i> Join Discord Server
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <a href="#" class="footer-logo">ashwaggs</a>
+            <div>© 2026 ashwaggs. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="https://discord.gg/Cta5HxSRAj" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="#projects">Projects</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // --- Canvas Background Animation ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const chars = ['{', '}', '[', ']', '</>', '++', '01', 'asm', 'sys', 'void*', '&ptr', 'main()', 'const', 'let', 'import', 'fn', 'std', 'git', '!=', '==', '=>', '0x2f', '0x00', '#include', 'unsafe'];
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * height;
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = -20;
+                this.text = chars[Math.floor(Math.random() * chars.length)];
+                this.size = Math.random() * 6 + 10;
+                this.opacity = Math.random() * 0.35 + 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.25;
+                this.speedY = Math.random() * 0.3 + 0.15;
+                this.color = Math.random() > 0.5 ? '#a855f7' : '#3b82f6';
+                this.offsetX = 0;
+                this.offsetY = 0;
+            }
+            update(mouseX, mouseY) {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (mouseX !== undefined && mouseY !== undefined) {
+                    const dx = this.x - mouseX;
+                    const dy = this.y - mouseY;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 150) {
+                        const force = (150 - dist) / 150;
+                        const angle = Math.atan2(dy, dx);
+                        const targetOffsetX = Math.cos(angle) * force * 40;
+                        const targetOffsetY = Math.sin(angle) * force * 40;
+                        this.offsetX += (targetOffsetX - this.offsetX) * 0.1;
+                        this.offsetY += (targetOffsetY - this.offsetY) * 0.1;
+                    } else {
+                        this.offsetX += (0 - this.offsetX) * 0.05;
+                        this.offsetY += (0 - this.offsetY) * 0.05;
+                    }
+                } else {
+                    this.offsetX += (0 - this.offsetX) * 0.05;
+                    this.offsetY += (0 - this.offsetY) * 0.05;
+                }
+
+                if (this.y > height + 20 || this.x < -40 || this.x > width + 40) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.font = `500 ${this.size}px 'JetBrains Mono', monospace`;
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fillText(this.text, this.x + this.offsetX, this.y + this.offsetY);
+            }
+        }
+
+        const particles = Array.from({ length: 65 }, () => new Particle());
+        let mouse = { x: undefined, y: undefined };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = undefined;
+            mouse.y = undefined;
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Connect nearby particles with thin lines
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < particles.length; i++) {
+                const p1 = particles[i];
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = (p1.x + p1.offsetX) - (p2.x + p2.offsetX);
+                    const dy = (p1.y + p1.offsetY) - (p2.y + p2.offsetY);
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 110) {
+                        ctx.globalAlpha = (110 - dist) / 110 * 0.05;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x + p1.offsetX, p1.y + p1.offsetY);
+                        ctx.lineTo(p2.x + p2.offsetX, p2.y + p2.offsetY);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            particles.forEach(p => {
+                p.update(mouse.x, mouse.y);
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- Scroll Reveal Animations ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Trigger hero animation immediately
+        const hero = document.querySelector('.hero');
+        if (hero) {
+            hero.classList.add('active');
+        }
+
+        // --- 3D Card Tilt & Spotlight Effects ---
+        const tiltCards = document.querySelectorAll('.terminal-card, .project-card');
+
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mx', `${x}px`);
+                card.style.setProperty('--my', `${y}px`);
+                card.style.setProperty('--spotlight-opacity', '0.06');
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = -(y - centerY) / centerY * 6; // max tilt 6 deg
+                const rotateY = (x - centerX) / centerX * 6; // max tilt 6 deg
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.setProperty('--spotlight-opacity', '0');
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
